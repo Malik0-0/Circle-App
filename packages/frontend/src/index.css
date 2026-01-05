@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #161616;
+  --card: #1f1f1f;
+  --muted: #9ca3af;
+  --text: #e6eef3;
+}
+
+html, body, #root {
+  height: 100%;
+}
+body {
+  @apply bg-[color:var(--bg)] text-[color:var(--text)] antialiased;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--card) inset !important;
+}
+
+.card-shadow {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+}
+
+.bg-app-bg {
+  background: var(--bg);
+}
+
+.input-ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  transition: box-shadow .12s ease, border-color .12s ease, transform .06s ease;
+}
+
+.input-ghost::placeholder {
+  color: #7a7a7a;
+}
+
+.input-ghost:focus {
+  outline: none;
+  border-color: rgba(18, 159, 69, 0.35);
+  box-shadow: 0 0 0 4px rgba(0,168,58,0.08);
+  transform: translateY(-1px);
+}
+
+.btn-brand {
+  background: linear-gradient(180deg, var(--brand-500, #00a83a) 0%, var(--brand-600, #009231) 100%);
+  color: white;
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.15), inset 0 2px 0 rgba(255,255,255,0.06);
+  border-radius: 999px;
+  transition: transform .08s ease, filter .08s ease;
+}
+
+.btn-brand:active {
+  transform: translateY(1px);
+}
+
+.shadow-inner {
+  box-shadow: inset 0 -6px 18px rgba(0,0,0,0.2), 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.rounded-pill {
+  border-radius: 999px;
+}

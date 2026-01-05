@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  username     String      @unique
+  fullName     String?     @map("full_name")
+  email        String      @unique
+  password     String
+  photoProfile String?     @map("photo_profile")
+  banner       String?     @map("banner")
+  bio          String?
+  createdAt    DateTime    @default(now()) @map("created_at")
+  createdBy    Int?        @map("created_by")
+  updatedAt    DateTime?   @updatedAt @map("updated_at")
+  updatedBy    Int?        @map("updated_by")
+  followings   Following[] @relation("follower")
+  followers    Following[] @relation("following")
+  likes        Like[]
+  replies      Reply[]     @relation("ReplyAuthor")
+  threads      Thread[]    @relation("ThreadAuthor")
+}
+
+model Thread {
+  id           Int       @id @default(autoincrement())
+  content      String
+  image        String?
+  imageThumb   String?   @map("image_thumb")
+  repliesCount Int       @default(0) @map("number_of_replies")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  createdBy    Int?      @map("created_by")
+  updatedAt    DateTime? @updatedAt @map("updated_at")
+  updatedBy    Int?      @map("updated_by")
+  likes        Like[]
+  replies      Reply[]   @relation("ThreadReplies")
+  author       User?     @relation("ThreadAuthor", fields: [createdBy], references: [id])
+}
+
+model Reply {
+  id        Int       @id @default(autoincrement())
+  content   String
+  image     String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  createdBy Int?      @map("created_by")
+  updatedAt DateTime? @updatedAt @map("updated_at")
+  updatedBy Int?      @map("updated_by")
+  userId    Int       @map("user_id")
+  threadId  Int       @map("thread_id")
+  thread    Thread    @relation("ThreadReplies", fields: [threadId], references: [id])
+  author    User      @relation("ReplyAuthor", fields: [userId], references: [id])
+}
+
+model Like {
+  id        Int       @id @default(autoincrement())
+  createdAt DateTime  @default(now()) @map("created_at")
+  createdBy Int?      @map("created_by")
+  updatedAt DateTime? @updatedAt @map("updated_at")
+  updatedBy Int?      @map("updated_by")
+  userId    Int       @map("user_id")
+  threadId  Int       @map("thread_id")
+  thread    Thread    @relation(fields: [threadId], references: [id])
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@unique([userId, threadId])
+}
+
+model Following {
+  id          Int       @id @default(autoincrement())
+  followingId Int       @map("following_id")
+  followerId  Int       @map("follower_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime? @updatedAt @map("updated_at")
+  follower    User      @relation("follower", fields: [followerId], references: [id])
+  following   User      @relation("following", fields: [followingId], references: [id])
+
+  @@unique([followingId, followerId])
+}
